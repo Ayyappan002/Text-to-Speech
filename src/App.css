@@ -1,0 +1,170 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ====== CENTER THE APP ====== */
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* ====== MAIN CONTAINER ====== */
+.container {
+  width: 420px;
+  padding: 30px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  text-align: center;
+  color: white;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  animation: fadeIn 0.8s ease;
+}
+
+/* Title */
+.container h1 {
+  margin-bottom: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* ====== MIC ANIMATION ====== */
+.mic {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #1e293b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 25px auto;
+  position: relative;
+  box-shadow: 0 0 25px rgba(56,189,248,0.3);
+}
+
+.wave {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border: 3px solid #38bdf8;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+/* Animate when speaking */
+.mic.active .wave {
+  animation: wave 1.5s infinite;
+}
+
+.mic.active .wave:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.mic.active .wave:nth-child(3) {
+  animation-delay: 1s;
+}
+
+@keyframes wave {
+  0% {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* ====== TEXTAREA ====== */
+textarea {
+  width: 100%;
+  height: 120px;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 15px 0;
+  border: none;
+  outline: none;
+  resize: none;
+  font-size: 14px;
+}
+
+/* ====== DROPDOWN ====== */
+select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  border: none;
+  outline: none;
+}
+
+/* ====== SLIDERS ====== */
+.sliders {
+  text-align: left;
+  margin: 15px 0;
+}
+
+.sliders label {
+  font-size: 14px;
+}
+
+.sliders input {
+  width: 100%;
+  margin: 5px 0 10px;
+}
+
+/* ====== BUTTONS ====== */
+.buttons {
+  margin-top: 10px;
+}
+
+button {
+  padding: 10px 22px;
+  margin: 8px;
+  border: none;
+  border-radius: 10px;
+  background: #38bdf8;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: #0ea5e9;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(14,165,233,0.4);
+}
+
+/* ====== ENTRY ANIMATION ====== */
+@keyframes fadeIn {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ====== MOBILE RESPONSIVE ====== */
+@media (max-width: 480px) {
+  .container {
+    width: 90%;
+    padding: 20px;
+  }
+
+  textarea {
+    height: 100px;
+  }
+}
